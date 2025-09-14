@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Responsive To-Do List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="nav">
+      <h1 id="title">📋 To-Do Categories</h1>
+      <div class="settings">
+        <button onclick="toggleMenu()">⚙️</button>
+        <div class="menu" id="settingsMenu">
+          <div class="label">🎨 Theme</div>
+          <button onclick="setTheme('light')">🌞 Light</button>
+          <button onclick="setTheme('dark')">🌙 Dark</button>
+          <div class="label">🌐 Language</div>
+          <button onclick="setLanguage('en')">🇬🇧 English</button>
+          <button onclick="setLanguage('ar')">🇸🇦 العربية</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="inputs">
+      <input id="categoryName" placeholder="New category name" />
+      <input type="color" id="categoryColor" value="#00ffcc" />
+      <button class="add-category" onclick="addCategory()">Add Category</button>
+    </div>
+
+    <div class="container" id="categories"></div>
+
+    <script>
+      const labels = {
+        en: {
+          title: "📋 To-Do Categories",
+          addCategory: "Add Category",
+          categoryPlaceholder: "New category name",
+          taskPlaceholder: "New task...",
+          addTask: "Add Task",
+          deleteTask: "Delete",
+          deleteCategory: "🗑️",
+        },
+        ar: {
+          title: "📋 الفئات",
+          addCategory: "أضف فئة",
+          categoryPlaceholder: "اسم الفئة الجديدة",
+          taskPlaceholder: "مهمة جديدة...",
+          addTask: "أضف المهمة",
+          deleteTask: "حذف",
+          deleteCategory: "🗑️",
+        },
+      };
+
+      let currentLang = "en";
+
+      function toggleMenu() {
+        const menu = document.getElementById("settingsMenu");
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+      }
+
+      function setTheme(mode) {
+        document.body.classList.toggle("light", mode === "light");
+        document.getElementById("settingsMenu").style.display = "none";
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        const t = labels[lang];
+        document.getElementById("title").textContent = t.title;
+        document.querySelector(".add-category").textContent = t.addCategory;
+        document.getElementById("categoryName").placeholder =
+          t.categoryPlaceholder;
+        document.getElementById("settingsMenu").style.display = "none";
+      }
+
+      function addCategory() {
+        const name = document.getElementById("categoryName").value.trim();
+        const color = document.getElementById("categoryColor").value;
+        if (!name) return;
+
+        const t = labels[currentLang];
+        const container = document.getElementById("categories");
+        const box = document.createElement("div");
+        box.className = "category";
+        box.style.borderTop = `6px solid ${color}`;
+        box.innerHTML = `
+        <div class="category-header">
+          <h2>${name}</h2>
+          <button class="delete-category" onclick="deleteCategory(this)">${t.deleteCategory}</button>
+        </div>
+        <div class="task-input">
+          <input type="text" placeholder="${t.taskPlaceholder}">
+          <input type="date">
+          <button onclick="addTask(this)">${t.addTask}</button>
+        </div>
+        <div class="tasks"></div>
+      `;
+        container.appendChild(box);
+        document.getElementById("categoryName").value = "";
+      }
+
+      function addTask(button) {
+        const t = labels[currentLang];
+        const box = button.closest(".category");
+        const input = box.querySelector('input[type="text"]');
+        const dateInput = box.querySelector('input[type="date"]');
+        const task = input.value.trim();
+        const due = dateInput.value;
+
+        if (!task) return;
+
+        const taskEl = document.createElement("div");
+        taskEl.className = "task";
+        taskEl.innerHTML = `
+        <span contenteditable="true">${task}${
+          due ? " (Due: " + due + ")" : ""
+        }</span>
+        <button onclick="deleteTask(this)">${t.deleteTask}</button>
+        <input type="checkbox" onchange="toggleComplete(this)">
+      `;
+
+        box.querySelector(".tasks").appendChild(taskEl);
+        input.value = "";
+        dateInput.value = "";
+      }
+
+      function deleteTask(btn) {
+        btn.closest(".task").remove();
+      }
+
+      function toggleComplete(chk) {
+        chk.closest(".task").classList.toggle("completed", chk.checked);
+      }
+
+      function deleteCategory(btn) {
+        btn.closest(".category").remove();
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".settings")) {
+          document.getElementById("settingsMenu").style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+:root {
+  --bg: #121212;
+  --text: #fff;
+  --card: #222;
+  --accent: #00ffcc;
+  --task-bg: #333;
+  --button-text: #000;
+  --delete-btn: crimson;
+}
+body.light {
+  --bg: #f0f0f0;
+  --text: #000;
+  --card: #fff;
+  --accent: #007777;
+  --task-bg: #ddd;
+  --button-text: #fff;
+  --delete-btn: #d00;
+}
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.nav h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: var(--accent);
+}
+.settings {
+  position: relative;
+}
+.settings button {
+  background: var(--accent);
+  color: var(--button-text);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.menu {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: var(--card);
+  border: 1px solid #444;
+  border-radius: 6px;
+  display: none;
+  flex-direction: column;
+  min-width: 180px;
+  z-index: 1;
+}
+.menu .label {
+  padding: 10px 15px;
+  font-weight: bold;
+  color: var(--accent);
+}
+.menu button {
+  background: none;
+  border: none;
+  color: var(--text);
+  text-align: left;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+.menu button:hover {
+  background: var(--task-bg);
+}
+.inputs {
+  margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.inputs input {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  flex: 1;
+}
+.add-category {
+  background: var(--accent);
+  color: var(--button-text);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.category {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+}
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.category-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+.delete-category {
+  background: var(--delete-btn);
+  color: #fff;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.task-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.task-input input {
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+}
+.task-input button {
+  background: var(--accent);
+  color: #00ffcc;
+}
